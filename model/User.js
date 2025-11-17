@@ -5,7 +5,6 @@ const userSchema = new mongoose.Schema({
     username:{
         type: String,
         required:[true,"username is required"],
-        unique:true,
         trim:true,
     },
     email:{
@@ -19,6 +18,11 @@ const userSchema = new mongoose.Schema({
         type:String,
         required:[true,"Password is required"],
         minlength:[6, "password must be at least 6 character long"],
+    },
+    role:{
+        type:String,
+        enum:["Admin","Employee","Manager"],
+        default:"Employee",
     },
     
 },{timestamps:true});
@@ -34,7 +38,7 @@ userSchema.pre("save", async function(next){
 
 
 
-const User = mongoose.model("user", userSchema);
+const User = mongoose.model("User", userSchema);
 
 // User is model, userSchema is a schema, this will create a collection in mongodb
 

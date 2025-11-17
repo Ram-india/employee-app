@@ -81,6 +81,10 @@ const employeeSchema = new Schema({
   photo: {
     type: String, // store file name or image URL
     default: null
+  },
+  createdBy:{
+    type:mongoose.Schema.Types.ObjectId,
+    ref:'User',
   }
 });
 

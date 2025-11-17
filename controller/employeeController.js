@@ -1,3 +1,4 @@
+const mailer = require("../config/mailer");
 const Employee = require("../model/employee");
 
 
@@ -16,10 +17,30 @@ const getEmployees = async (req,res) => {
 
 const createEmployee = async (req, res)=>{
     try{
-        const employee= await Employee.create (req.body);
-        res.status(201).json(employee);
+        const employee= await Employee.create(req.body, createdBy=req.user._id);
+
+        // send Email notification
+          // send Email notification
+          await mailer.sendMail({
+            from:process.env.SMTP_USER,
+            to:req.user.email,
+            subject:"Welcome to the Company",
+            text:`Hello ${req.user.username},\n\nA new employee named ${employee.name} has been added to the company database.\n\nBest regards,\nCompany Team`,
+          })
+          res.status(201).json({
+          success: true,
+          data: employee,
+          });
+
+        res.status(201).json({
+        success: true,
+        data: employee,
+        error:console.error("Employee Creation Error:", error),
+
+        });
     }catch(error){
-        res.status(500).json({error:"Internal server error"});
+      console.log(error);
+        res.status(500).json({error:"Internal server error", error});
     }
 };
 
